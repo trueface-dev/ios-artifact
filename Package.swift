@@ -15,8 +15,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "TrueFaceLiveness",
-            url: "https://github.com/trueface-dev/ios-artifact/releases/download/v0.2.9/TrueFaceLiveness.xcframework.zip",
-            checksum: "d05f6990c479ada7f445614f04befc0000c2a29a345a6764595ceabe60ffb2a7"
+            url: "https://github.com/trueface-dev/ios-artifact/releases/download/v0.3.1/TrueFaceLiveness.xcframework.zip",
+            checksum: "36ee339331c69bc184dbd263f2e6d5fa962fad7abe57aa10f820157bc2130734"
         )
     ]
 )
