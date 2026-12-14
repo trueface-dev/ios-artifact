@@ -61,3 +61,24 @@ class ViewController: UIViewController, TrueFaceLivenessDelegate {
     }
 }
 ```
+
+## Waiting for the result
+
+By default the SDK returns as soon as the capture is submitted, usually with status `processing`. The liveness check then finishes on the server, and your backend learns the result from the webhook or `GET /v1/verifications/:id`.
+
+Turn on `waitForResult` to keep the screen open ("Verifying...") until the server decides, for up to the timeout (default 30 s). The SDK then returns the final status: `approved`, `rejected` or `failed`. Your backend then needs **one** `GET /v1/verifications/:id` call to confirm, instead of polling.
+
+- If the timeout passes first, the status is still `processing`. Handle it as "submitted": fall back to the webhook or a poll.
+- The status the SDK returns is for your UI only. **Always confirm the verdict on your server** with your secret key before acting on it.
+
+```swift
+let config = TrueFaceConfig(
+    publicKey: publicKey,
+    verificationId: verificationId,
+    clientSecret: clientSecret,
+    waitForResult: true,
+    waitTimeout: 30
+)
+// result["status"]: approved | rejected | failed | processing (timed out)
+```
+
