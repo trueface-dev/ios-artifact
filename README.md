@@ -8,11 +8,13 @@ Add this package to your `Package.swift` dependencies:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/trueface-dev/ios-artifact.git", from: "0.3.4")
+    .package(url: "https://github.com/trueface-dev/ios-artifact.git", from: "0.3.5")
 ]
 ```
 
 Or add it directly via Xcode Package Manager.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## Usage
 
@@ -56,7 +58,10 @@ class ViewController: UIViewController, TrueFaceLivenessDelegate {
     }
 
     func livenessViewController(_ vc: TrueFaceLivenessViewController, didFailWithError error: Error) {
-        print("Liveness Error: \(error.localizedDescription)")
+        // "cancelled" when the user tapped the close button; otherwise timeout,
+        // faceLost, permissionDenied, networkError…
+        let reason = (error as NSError).userInfo[TrueFaceError.reasonKey] as? String
+        print("Liveness Error: \(reason ?? "unknown") \(error.localizedDescription)")
         vc.dismiss(animated: true)
     }
 }
